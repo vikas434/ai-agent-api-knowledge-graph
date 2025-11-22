@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Amazon Developer Portal - Build with Amazon's powerful APIs and services">
+    <title>Amazon Developer Portal</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Amazon Ember', Arial, sans-serif;
+            line-height: 1.6;
+            color: #16191f;
+            background-color: #ffffff;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: #232f3e;
+            padding: 15px 0;
+            box-shadow: 0 2px 4px rgba(0,0,0,.1);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        .logo span {
+            color: #ff9900;
+            margin-left: 5px;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+            transition: color 0.3s;
+        }
+
+        nav a:hover {
+            color: #ff9900;
+        }
+
+        .btn-primary {
+            background-color: #ff9900;
+            color: #232f3e;
+            padding: 10px 25px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: background-color 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background-color: #ec7211;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: #ff9900;
+            padding: 10px 25px;
+            border: 2px solid #ff9900;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-secondary:hover {
+            background-color: #ff9900;
+            color: #232f3e;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #232f3e 0%, #37475a 100%);
+            color: #ffffff;
+            padding: 100px 20px;
+            text-align: center;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 20px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Section Styles */
+        section {
+            padding: 80px 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 36px;
+            margin-bottom: 20px;
+            color: #232f3e;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 60px;
+            color: #555;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* APIs Section */
+        .apis-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .api-card {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 30px;
+            transition: all 0.3s;
+            box-shadow: 0 2px 4px rgba(0,0,0,.05);
+        }
+
+        .api-card:hover {
+            box-shadow: 0 8px 16px rgba(0,0,0,.1);
+            transform: translateY(-5px);
+            border-color: #ff9900;
+        }
+
+        .api-icon {
+            width: 60px;
+            height: 60px;
+            background-color: #fff3e0;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 30px;
+        }
+
+        .api-card h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #232f3e;
+        }
+
+        .api-card p {
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+
+        .api-card a {
+            color: #ff9900;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .api-card a:hover {
+            text-decoration: underline;
+        }
+
+        /* Features Section */
+        .features {
+            background-color: #f5f5f5;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .feature-item {
+            text-align: center;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background-color: #ff9900;
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 36px;
+        }
+
+        .feature-item h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #232f3e;
+        }
+
+        .feature-item p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* Getting Started Section */
+        .getting-started {
+            background-color: #ffffff;
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .step {
+            background: #f9f9f9;
+            padding: 30px;
+            border-radius: 8px;
+            border-left: 4px solid #ff9900;
+        }
+
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background-color: #ff9900;
+            color: #ffffff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 20px;
+            margin-bottom: 20px;
+        }
+
+        .step h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #232f3e;
+        }
+
+        .step p {
+            color: #555;
+            line-height: 1.6;
+        }
+
+        /* Documentation Section */
+        .documentation {
+            background-color: #f5f5f5;
+        }
+
+        .doc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .doc-card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,.05);
+            transition: all 0.3s;
+        }
+
+        .doc-card:hover {
+            box-shadow: 0 8px 16px rgba(0,0,0,.1);
+            transform: translateY(-5px);
+        }
+
+        .doc-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #232f3e;
+        }
+
+        .doc-card ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .doc-card li {
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .doc-card li:last-child {
+            border-bottom: none;
+        }
+
+        .doc-card a {
+            color: #0073bb;
+            text-decoration: none;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .doc-card a:hover {
+            color: #ff9900;
+        }
+
+        /* Use Cases Section */
+        .use-cases {
+            background-color: #ffffff;
+        }
+
+        .use-cases-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .use-case-card {
+            background: linear-gradient(135deg, #f5f5f5 0%, #e8e8e8 100%);
+            padding: 30px;
+            border-radius: 8px;
+            transition: all 0.3s;
+        }
+
+        .use-case-card:hover {
+            background: linear-gradient(135deg, #fff3e0 0%, #ffe0b2 100%);
+            transform: translateY(-5px);
+        }
+
+        .use-case-card h3 {
+            font-size: 20px;
+            margin-bottom: 15px;
+            color: #232f3e;
+        }
+
+        .use-case-card p {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, #232f3e 0%, #37475a 100%);
+            color: #ffffff;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .cta-section h2 {
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #232f3e;
+            color: #ffffff;
+            padding: 60px 20px 20px;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-section h4 {
+            font-size: 16px;
+            margin-bottom: 20px;
+            color: #ff9900;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section li {
+            margin-bottom: 10px;
+        }
+
+        .footer-section a {
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        .footer-section a:hover {
+            color: #ff9900;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #37475a;
+            font-size: 14px;
+            opacity: 0.7;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .hero p {
+                font-size: 16px;
+            }
+
+            .section-title {
+                font-size: 28px;
+            }
+
+            nav ul {
+                display: none;
+            }
+
+            .apis-grid,
+            .features-grid,
+            .steps-container,
+            .doc-grid,
+            .use-cases-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .arrow {
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo">
+                Amazon<span>Developer</span>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#apis">APIs</a></li>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#getting-started">Get Started</a></li>
+                    <li><a href="#documentation">Documentation</a></li>
+                    <li><a href="#support">Support</a></li>
+                </ul>
+            </nav>
+            <a href="#" class="btn-primary">Sign In</a>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Build the Future with Amazon APIs</h1>
+            <p>Unlock the power of Amazon's ecosystem with our comprehensive suite of APIs and developer tools. Build, scale, and innovate with confidence.</p>
+            <div class="hero-buttons">
+                <a href="#getting-started" class="btn-primary">Get Started</a>
+                <a href="#documentation" class="btn-secondary">View Documentation</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- APIs Section -->
+    <section id="apis">
+        <div class="container">
+            <h2 class="section-title">Explore Our APIs</h2>
+            <p class="section-subtitle">Integrate with Amazon's powerful services to enhance your applications and reach millions of customers worldwide.</p>
+            
+            <div class="apis-grid">
+                <div class="api-card">
+                    <div class="api-icon">📦</div>
+                    <h3>Product Advertising API</h3>
+                    <p>Access Amazon's vast product catalog, pricing, and availability information to monetize your traffic and engage your audience.</p>
+                    <a href="#">Learn More <span class="arrow">→</span></a>
+                </div>
+
+                <div class="api-card">
+                    <div class="api-icon">🛒</div>
+                    <h3>Selling Partner API</h3>
+                    <p>Build applications that help sellers manage their business operations, inventory, orders, and more on Amazon's marketplace.</p>
+                    <a href="#">Learn More <span class="arrow">→</span></a>
+                </div>
+
+                <div class="api-card">
+                    <div class="api-icon">📱</div>
+                    <h3>Alexa Skills API</h3>
+                    <p>Create voice experiences for millions of Alexa-enabled devices. Build custom skills and integrate with your services.</p>
+                    <a href="#">Learn More <span class="arrow">→</span></a>
+                </div>
+
+                <div class="api-card">
+                    <div class="api-icon">☁️</div>
+                    <h3>AWS Services API</h3>
+                    <p>Leverage AWS cloud computing, storage, and database services to build scalable and reliable applications.</p>
+                    <a href="#">Learn More <span class="arrow">→</span></a>
+                </div>
+
+                <div class="api-card">
+                    <div class="api-icon">🚚</div>
+                    <h3>Amazon Logistics API</h3>
+                    <p>Integrate with Amazon's world-class fulfillment network to provide fast and reliable shipping for your products.</p>
+                    <a href="#">Learn More <span class="arrow">→</span></a>
+                </div>
+
+                <div class="api-card">
+                    <div class="api-icon">💳</div>
+                    <h3>Amazon Pay API</h3>
+                    <p>Offer a trusted payment solution with Amazon Pay. Let customers use their Amazon account for secure transactions.</p>
+                    <a href="#">Learn More <span class="arrow">→</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="features">
+        <div class="container">
+            <h2 class="section-title">Why Developers Choose Amazon</h2>
+            <p class="section-subtitle">Build with confidence using industry-leading tools, security, and support.</p>
+            
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">🔒</div>
+                    <h3>Enterprise Security</h3>
+                    <p>Bank-level security with OAuth 2.0, encryption, and compliance with industry standards including PCI DSS and SOC 2.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">⚡</div>
+                    <h3>High Performance</h3>
+                    <p>99.99% uptime SLA with low latency and high throughput. Built on AWS infrastructure for global scale.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">📚</div>
+                    <h3>Comprehensive Docs</h3>
+                    <p>Detailed documentation, code samples, SDKs, and tutorials in multiple programming languages to get you started quickly.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon">🤝</div>
+                    <h3>Developer Support</h3>
+                    <p>Access to dedicated developer support, community forums, and technical resources to help you succeed.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Getting Started Section -->
+    <section id="getting-started" class="getting-started">
+        <div class="container">
+            <h2 class="section-title">Get Started in Minutes</h2>
+            <p class="section-subtitle">Follow these simple steps to start building with Amazon APIs.</p>
+            
+            <div class="steps-container">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <h3>Create Account</h3>
+                    <p>Sign up for a free Amazon Developer account. Access all our APIs and tools from a single dashboard.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <h3>Get API Keys</h3>
+                    <p>Generate your API credentials securely. Each API comes with sandbox access for testing.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <h3>Integrate & Test</h3>
+                    <p>Use our SDKs and code samples to integrate APIs. Test in sandbox before going live.</p>
+                </div>
+
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <h3>Go Live</h3>
+                    <p>Deploy your application with confidence. Monitor performance through our analytics dashboard.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Documentation Section -->
+    <section id="documentation" class="documentation">
+        <div class="container">
+            <h2 class="section-title">Developer Resources</h2>
+            <p class="section-subtitle">Everything you need to build, test, and deploy your applications.</p>
+            
+            <div class="doc-grid">
+                <div class="doc-card">
+                    <h3>📖 API Reference</h3>
+                    <ul>
+                        <li><a href="#">REST API Documentation <span>→</span></a></li>
+                        <li><a href="#">Authentication Guide <span>→</span></a></li>
+                        <li><a href="#">Rate Limits & Quotas <span>→</span></a></li>
+                        <li><a href="#">Error Handling <span>→</span></a></li>
+                        <li><a href="#">Webhooks Guide <span>→</span></a></li>
+                    </ul>
+                </div>
+
+                <div class="doc-card">
+                    <h3>💻 SDKs & Tools</h3>
+                    <ul>
+                        <li><a href="#">JavaScript/Node.js SDK <span>→</span></a></li>
+                        <li><a href="#">Python SDK <span>→</span></a></li>
+                        <li><a href="#">Java SDK <span>→</span></a></li>
+                        <li><a href="#">PHP SDK <span>→</span></a></li>
+                        <li><a href="#">Ruby SDK <span>→</span></a></li>
+                    </ul>
+                </div>
+
+                <div class="doc-card">
+                    <h3>🎓 Tutorials</h3>
+                    <ul>
+                        <li><a href="#">Quick Start Guide <span>→</span></a></li>
+                        <li><a href="#">Building Your First App <span>→</span></a></li>
+                        <li><a href="#">Best Practices <span>→</span></a></li>
+                        <li><a href="#">Security Guidelines <span>→</span></a></li>
+                        <li><a href="#">Video Tutorials <span>→</span></a></li>
+                    </ul>
+                </div>
+
+                <div class="doc-card">
+                    <h3>🛠️ Developer Tools</h3>
+                    <ul>
+                        <li><a href="#">API Testing Console <span>→</span></a></li>
+                        <li><a href="#">Code Playground <span>→</span></a></li>
+                        <li><a href="#">CLI Tools <span>→</span></a></li>
+                        <li><a href="#">Postman Collections <span>→</span></a></li>
+                        <li><a href="#">API Monitoring Dashboard <span>→</span></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Use Cases Section -->
+    <section class="use-cases">
+        <div class="container">
+            <h2 class="section-title">What You Can Build</h2>
+            <p class="section-subtitle">Discover endless possibilities with Amazon APIs.</p>
+            
+            <div class="use-cases-grid">
+                <div class="use-case-card">
+                    <h3>E-commerce Platforms</h3>
+                    <p>Build full-featured online stores with product catalogs, shopping carts, secure payments, and order management.</p>
+                </div>
+
+                <div class="use-case-card">
+                    <h3>Voice Applications</h3>
+                    <p>Create engaging Alexa Skills for smart home devices, entertainment, education, and business productivity.</p>
+                </div>
+
+                <div class="use-case-card">
+                    <h3>Price Comparison Tools</h3>
+                    <p>Help shoppers find the best deals with real-time pricing data and product comparisons across categories.</p>
+                </div>
+
+                <div class="use-case-card">
+                    <h3>Seller Tools</h3>
+                    <p>Develop applications to help merchants manage inventory, fulfill orders, and grow their Amazon business.</p>
+                </div>
+
+                <div class="use-case-card">
+                    <h3>Analytics Platforms</h3>
+                    <p>Build data-driven insights dashboards for sales tracking, customer behavior, and market trends.</p>
+                </div>
+
+                <div class="use-case-card">
+                    <h3>Mobile Apps</h3>
+                    <p>Create feature-rich mobile shopping experiences with seamless Amazon integration and native performance.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container">
+            <h2>Ready to Start Building?</h2>
+            <p>Join thousands of developers building innovative applications with Amazon APIs.</p>
+            <a href="#" class="btn-primary">Create Developer Account</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="support">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Products</h4>
+                <ul>
+                    <li><a href="#">Product Advertising API</a></li>
+                    <li><a href="#">Selling Partner API</a></li>
+                    <li><a href="#">Alexa Skills Kit</a></li>
+                    <li><a href="#">AWS Services</a></li>
+                    <li><a href="#">Amazon Pay</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Resources</h4>
+                <ul>
+                    <li><a href="#">Documentation</a></li>
+                    <li><a href="#">API Reference</a></li>
+                    <li><a href="#">SDKs & Tools</a></li>
+                    <li><a href="#">Code Samples</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Support</h4>
+                <ul>
+                    <li><a href="#">Developer Forums</a></li>
+                    <li><a href="#">Support Portal</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Status Page</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Amazon</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">Press Releases</a></li>
+                    <li><a href="#">Sustainability</a></li>
+                    <li><a href="#">Investor Relations</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-section">
+                <h4>Legal</h4>
+                <ul>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Cookie Policy</a></li>
+                    <li><a href="#">API License</a></li>
+                    <li><a href="#">Compliance</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Amazon.com, Inc. or its affiliates. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>
